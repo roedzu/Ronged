@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Khusus Idul Fitri</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #064e3b; /* Hijau Islami Gelap */
+            color: white;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Latar Belakang Animasi Mercon Sederhana */
+        .firework-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle, #065f46 0%, #022c22 100%);
+        }
+
+        .page {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            max-width: 500px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid #fbbf24; /* Warna Emas */
+            box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .active { display: block; }
+
+        h1 { color: #fbbf24; font-size: 1.8rem; margin-bottom: 20px; }
+        p { font-size: 1.2rem; line-height: 1.6; }
+
+        button {
+            margin-top: 30px;
+            padding: 12px 25px;
+            background-color: #fbbf24;
+            color: #064e3b;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        button:hover {
+            background-color: #f59e0b;
+            transform: scale(1.05);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Efek Percikan Mercon */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: yellow;
+            border-radius: 50%;
+            filter: blur(1px);
+            animation: explode 1.5s infinite;
+        }
+
+        @keyframes explode {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(20); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="firework-bg" id="fireworks"></div>
+
+<!-- Halaman 1 -->
+<div class="page active" id="p1">
+    <h1>✨</h1>
+    <p>Pesan khusus buat kamu</p>
+    <button onclick="nextPage(2)">Buka Pesan ➔</button>
+</div>
+
+<!-- Halaman 2 -->
+<div class="page" id="p2">
+    <h1>Selamat Hari Raya Idul Fitri 1447 H</h1>
+    <p>Mohon maaf lahir dan batin</p>
+    <button onclick="nextPage(3)">Lanjut ➔</button>
+</div>
+
+<!-- Halaman 3 -->
+<div class="page" id="p3">
+    <p>Lid.. sorry Yo kalo aku punya salah dan gak bisa jadi yg kamu harapkan... Makasih atas semua dukungannya.. Dan....</p>
+    <button onclick="nextPage(4)">Dan apa? ➔</button>
+</div>
+
+<!-- Halaman 4 -->
+<div class="page" id="p4">
+    <p>Keep strong Broo.. ga blh minder ga blh insecure ga blh overthinking.. kesuksesan kita itu mendapat ridho Allah.. dan u/ menggapainya memiliki jalannya sendiri sendiri...</p>
+    <p style="font-size: 0.9rem; margin-top: 20px; color: #fbbf24;">oo ya.. saya menerima segala macam bentuk THR...</p>
+    <h2 style="margin-top: 10px;">-Raedz-</h2>
+    <button onclick="nextPage(1)">Ulangi dari Awal ↺</button>
+</div>
+
+<script>
+    function nextPage(pageNum) {
+        // Sembunyikan semua halaman
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        // Tampilkan halaman tujuan
+        document.getElementById('p' + pageNum).classList.add('active');
+    }
+
+    // Animasi mercon sederhana secara acak
+    function createSpark() {
+        const bg = document.getElementById('fireworks');
+        const spark = document.createElement('div');
+        spark.className = 'sparkle';
+        spark.style.left = Math.random() * 100 + '%';
+        spark.style.top = Math.random() * 100 + '%';
+        spark.style.backgroundColor = ['#fbbf24', '#f87171', '#60a5fa', '#ffffff'][Math.floor(Math.random() * 4)];
+        bg.appendChild(spark);
+        
+        setTimeout(() => spark.remove(), 1500);
+    }
+    setInterval(createSpark, 300);
+</script>
+
+</body>
+</html>
